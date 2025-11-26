@@ -1,0 +1,17 @@
+{
+  "name": "Ubuntu Desktop",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "nonPersistent": false
+    }
+  },
+  "forwardPorts": [5900],
+  "postCreateCommand": "apt-get update && apt-get install -y wget wine-stable winetricks",
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode-remote.remote-containers"]
+    }
+  }
+}
